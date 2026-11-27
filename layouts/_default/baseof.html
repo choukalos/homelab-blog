@@ -11,6 +11,8 @@
   <meta name="color-scheme" content="dark">
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <!-- Plausible analytics (self-hosted, 2026-11-27) -->
+  <script defer data-domain="choukalos.com" src="https://plausible.choukalos.com/js/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
