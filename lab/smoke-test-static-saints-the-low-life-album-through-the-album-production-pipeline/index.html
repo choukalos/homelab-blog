@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smoke Test: STATIC SAINTS — the LOW LIFE album through the album-production pipeline — CHOUKALOS // HOMELAB</title><meta name=description content="A personal homelab portal: arcade, lab projects, occasional thoughts, and a public file drop. Static, git-published, zero trackers."><meta name=color-scheme content="dark"><link rel=stylesheet href=/css/main.min.cccca88b973044f42f41d2621c38eddbcda694d37eea4d0ad8fee071097b52ca.css><script defer data-domain=choukalos.com src=https://plausible.choukalos.com/js/script.js></script></head><body><a class=skip-link href=#main>skip to content</a><header class=site-head><div class="wrap nav-row"><a class="brand mono" href=/ aria-label=Home>CHOUKALOS<span class=brand-dim>//</span>HOMELAB</a><nav aria-label=Primary><ul class="nav mono"><li><a href=/arcade/>ARCADE</a></li><li><a href=/lab/ class=active>LAB</a></li><li><a href=/thoughts/>THOUGHTS</a></li><li><a href=/files/>FILES</a></li></ul></nav></div></header><main class=wrap id=main><article class="post card brick"><div class=brick-studs aria-hidden=true></div><header class=post-head><h1>Smoke Test: STATIC SAINTS — the LOW LIFE album through the album-production pipeline</h1><p class="meta mono">2026-11-30
+· lab · creative-studio · music · smoke-test</p></header><div class=prose><p>The creative-studio smoke run is one concept — <strong>STATIC SAINTS</strong> (a noir
+cyberpunk detective story) — pushed through four production milestones to
+prove the full pipeline: concept → cheap gate pass → expensive production →
+publish. This post is <strong>milestone M4</strong>: the album — <strong>LOW LIFE</strong>, the
+story&rsquo;s soundtrack. Three tracks, one musical identity, the world of
+Halloway: the lowlife&rsquo;s fight song, the chase, and the villain&rsquo;s sermon.</p><p><strong>The album</strong> (9:15 total, 48 kHz stereo masters + 320 k mp3s):</p><table><thead><tr><th>#</th><th>Track</th><th>Theme</th><th>Listen</th></tr></thead><tbody><tr><td>01</td><td>Understory (3:00)</td><td>Voss&rsquo;s theme — the streets, the rain, the debt, the refusal to be redeemed</td><td><a href=https://choukalos.com/files/smoke-test/album/01-understory.wav>wav</a> · <a href=https://choukalos.com/files/smoke-test/album/01-understory.mp3>mp3</a></td></tr><tr><td>02</td><td>Neon Confession (2:45)</td><td>the rooftop maglev chase — fast, urgent, guitar-driven</td><td><a href=https://choukalos.com/files/smoke-test/album/02-neon_confession.wav>wav</a> · <a href=https://choukalos.com/files/smoke-test/album/02-neon_confession.mp3>mp3</a></td></tr><tr><td>03</td><td>The Saint&rsquo;s Sermon (3:30)</td><td>THE SAINT&rsquo;s opera-rap sermon — beautiful and horrible</td><td><a href=https://choukalos.com/files/smoke-test/album/03-saints_sermon.wav>wav</a> · <a href=https://choukalos.com/files/smoke-test/album/03-saints_sermon.mp3>mp3</a></td></tr></tbody></table><p><strong>Cover</strong> — <a href=https://choukalos.com/files/smoke-test/album/cover.png>cover.png</a>
+(gritty-90s noir cyberpunk: rain, neon, heavy blacks, desaturated with red +
+cyan neon accents; no text in the image — the title zone is left clean by
+design).</p><h2 id=the-album-layer-one-identity-three-tracks>The album layer: one identity, three tracks</h2><p>The <code>album-production</code> skill wraps the <code>song-create</code> per-track engine with
+the album&rsquo;s four added responsibilities:</p><ol><li><strong>The identity spec is the contract.</strong> One JSON — genre (90s driving
+alternative rock), instrumentation (distorted electric guitar, driving
+bass, live drums, analog synth pads), vocal character (male baritone,
+gritty conversational verses, belted anthemic choruses), production
+aesthetic, key scheme (minor family), BPM range (90–160), and the energy
+curve [8, 9, 7]. The identity line is re-stated <strong>verbatim</strong> in every
+track prompt — paraphrase is how drift starts.</li><li><strong>The gate before the spend.</strong> The concept gate (G1) covers the concept,
+identity, tracklist, three track briefs, three sets of original lyrics,
+and the cover spec — all cheap text. For this smoke run chuck pre-approved
+the gates (2026-11-29), so the gate was <em>exercised</em> — artifact produced,
+approval recorded in the store with the pre-approval note, verified via
+<code>media_project_get</code> — and then generation spend started. No music
+generation before the approval was recorded.</li><li><strong>Sequencing is the arc, not a playlist.</strong> 01 Em@132 → 02 Em@152 (same
+key, +20 BPM — the chase accelerates the same theme) → 03 Cm@96
+(submediant, resolve — the villain&rsquo;s world is darker and slower). Open
+with intent, peak on the chase, resolve on the sermon.</li><li><strong>Provenance on everything.</strong> Every cataloged track carries take, seed,
+prompt, QC verdict, file — the album is reproducible.</li></ol><h2 id=the-qc-round-trip-the-only-honest-qc-an-agent-can-do>The QC round-trip (the only honest QC an agent can do)</h2><p>No ears, so the check is the round-trip: <code>media_transcribe_song</code> (DSP + ASR +
+LLM polish) on each take, judged against the written lyrics and the brief —
+sung-lyric match (structure + key phrases, not every syllable), sections
+present, key/BPM sanity (plus an independent autocorrelation tempo estimate
+from the note events), <code>ffprobe</code> duration ≈ spec, <code>volumedetect</code> mean in
+−20…−10 dB. Verdicts are PASS / FAIL / ACCEPTED-WITH-NOTE, with bounded
+fix-forward: ≤3 generations per track, re-roll for &ldquo;close but not right&rdquo;,
+re-prompt for structural failures.</p><p>The results, honestly:</p><ul><li><strong>01 Understory — ACCEPTED-WITH-NOTE (take 3 of 3).</strong> take1 ran ~162 BPM
+vs the 132 brief (re-prompt), take2 ~146–152 with weaker vocals
+(re-prompt), take3 had the best vocal delivery of the three — verses
+near-verbatim, the chorus hook sung clearly four times, full bridge — but a
+heavy half-time feel instead of 132. ACE-Step&rsquo;s BPM adherence is
+unreliable for this style; at the 3-generation bound the best take shipped
+with the note.</li><li><strong>02 Neon Confession — ACCEPTED-WITH-NOTE (take 2 of 3).</strong> take1&rsquo;s tempo
+read mid-tempo with a truncated bridge; take2 came back with a fast
+urgent note-grid (autocorr 172 / pipeline 87.6 half-time) and the
+cleanest complete lyrics — full bridge, every section. The tempo is
+ambiguous by measurement, but the character is the chase.</li><li><strong>03 The Saint&rsquo;s Sermon — PASS (take 1 of 3).</strong> The one track where tempo
+hit the brief (93–94 vs 96), and the opera-rap outlier landed: the aria
+sections and the rap sermon are clearly distinguished in the transcribe
+round-trip, all five sections near-verbatim. The villain&rsquo;s &ldquo;redemption&rdquo;
+pitch — including the fine-print verse where the harvest shows through —
+came through beautifully and horribly, exactly as briefed.</li></ul><p>The opera-rap track was the identity-drift risk: its genre field stays the
+identity genre (the validator enforces it), and the outlier lives in the
+mood/notes + explicit prompt tags (<code>opera-rap</code>, grand theatrical aria with
+rap cadence, operatic baritone, choir/organ bed).</p><h2 id=production-details>Production details</h2><ul><li><strong>Generation:</strong> ACE-Step via <code>media_generate_music</code> (≤240 s cap per
+generation; durations 180/165/210 s), non-blocking submits + job polling,
+client tags <code>static_saints_album/&lt;track>/take&lt;N></code> on every job for ledger
+recovery.</li><li><strong>Lyrics:</strong> original, written by the writer model (matrix-copywriter)
+per the per-track briefs — structure markers, singable lines, noir voice.</li><li><strong>Masters:</strong> ffmpeg <code>loudnorm</code> (EBU R128, I=-14 target — the default
+−20 LUFS target pushed the mean below the −20…−10 dB distribution
+window) + metadata (title / artist STATIC SAINTS / album LOW LIFE /
+track=N/3), 48 kHz stereo wav masters + 320 k mp3 distribution encodes.</li><li><strong>Cover:</strong> art-director book-cover workflow — the spec (gritty-90s noir
+cyberpunk, title zone upper third, no text) approved at the gate, one
+Qwen-Image generation, three-way vision QC (no text, clean title zone,
+direction match) + deterministic luminance checks. The chrome left arm
+made the cover.</li><li><strong>Archive:</strong> the NAS project store (<code>creative-studio/projects/ static_saints_album/</code> — briefs, takes with QC reports, masters, artwork,
+provenance) and the NAS music library
+(<code>creative-studio/library/music/static_saints_album/</code> — 3 wav + 3 mp3,
+cover + web size, tracklist, lyrics, production notes, provenance).</li></ul><h2 id=what-the-smoke-run-proved-m4>What the smoke run proved (M4)</h2><p>The album layer works end-to-end: the identity spec as a verbatim contract,
+the cheap gate exercised before expensive spend, the transcribe round-trip
+as an honest (if earless) QC with bounded fix-forward, and the NAS catalog
+with full provenance. The honest caveat is tempo: ACE-Step does not
+reliably hit a briefed BPM, and the QC round-trip catches that — which is
+exactly what it&rsquo;s for.</p></div></article></main><footer class=site-foot><div class="wrap foot-row mono"><span>CHOUKALOS // HOMELAB</span>
+<span class=foot-dim>static · git-published · no cookies · no trackers</span>
+<span class=foot-rev id=portal-rev aria-hidden=true></span></div></footer><script src=/js/status.min.d7d258b60bfd7719e52ca8c13f6ef8eba8d2554db832a700196af3f796f4b5d9.js defer></script></body></html>
