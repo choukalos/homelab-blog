@@ -351,7 +351,7 @@ deliberately the boring one — see §4b for the economics):
   The 20.8 h of wan14b spend started only after sign-off. In v1/v2 the expensive render
   was the first place problems were found; in v3 it's the last.
 - **Takes ledger.** Every take per shot is recorded with active pointers and recorded
-  failures (sh13 draft take1 FAIL preserved with take2 active; hero re-rolls 417/422/425/
+  failures (sh13 draft take1 FAIL preserved with take2 active; hero re-rolls 417/419/422/425/
   429/432/435 all in `takes.json`). "Which take shipped, and why not the others" is an
   auditable question with a durable answer.
 - **Deterministic QC that overrules vision.** The production pass's deterministic
@@ -360,7 +360,7 @@ deliberately the boring one — see §4b for the economics):
   33/255 max at the temple — the designed sweat drop). v2 had deterministic checks; v3
   treats them as the *tie-breaker of record* when vision and pixels disagree — and this
   review used the same method to settle the sh09 flash question (§3.2).
-- **Bounded re-rolls.** Hero pass: 22 wan14b jobs for 15 shots — 6 re-rolls total
+- **Bounded re-rolls.** Hero pass: 22 wan14b jobs for 15 shots — 7 re-rolls total
   (sh07 ×2, sh09 ×3, sh12 ×3, sh15 ×3 counting the adopted take), every one recorded
   with its seed and verdict. No shot burned unbounded GPU.
 - **Crash/resume survival — two incidents, both survived:**
@@ -395,11 +395,11 @@ v3 delta. What *did* change is what the process does with the same models:
 
 ### 4.3 CRAFT — the new axis
 
-- **The 17f micro-clip technique — a named v3 craft win.** The shotplan's own words:
+- **The 17f micro-clip technique — a named v3 craft win.** The pre-production plan's own words (plan.md):
   *"the action is built from very short micro-clips (17f ≈ 1 s each) stitched into fast
   cuts — one physical beat per clip. Fast cutting IS the action language, each clip is
   cheap to generate, and a bad beat is a ~8 s re-roll, not a 55 min one."* 10 of 15
-  shots are 17f (51% of runtime is the 11-shot draw/fire/impact core). The economics at
+  shots are 17f (51% of runtime is the 10-shot draw/fire/impact core, sh05–sh14 = 186/367 f). The economics at
   draft tier are the proof: **the entire 15-clip draft I2V pass cost 78 s of GPU**
   (4–12 s per clip). At hero tier the same technique costs more than it saves (§4b) —
   but the *craft* property (a bad beat is a bounded, cheap re-roll; the edit is the
@@ -462,7 +462,7 @@ The v3 breakdown (this review's sweep):
 | Look-dev (qwen21) | 9 | 0.10 h | $0.011 |
 | Keyframes + 5 feedback rounds (qwen21 edit) | 38 | 0.62 h | $0.050 |
 | Draft pass (16 ltxv clips + music + SFX + 2 assembles) | 20 | **0.05 h (173 s)** | $0.003 |
-| Hero pass (22 wan14b clips incl. 6 re-rolls + assembles + extract + QC) | 27 | 20.79 h | $0.009 |
+| Hero pass (22 wan14b clips incl. 7 re-rolls + assembles + extract + QC) | 27 | 20.79 h | $0.009 |
 | Hero upscale (15 SeedVR2 + 1 test) | 16 | 5.28 h | $0.041 |
 | QC montages | 6 | ~0 h | $0.000 |
 
@@ -472,7 +472,7 @@ Two honest observations the table supports:
    draft pass is 173 s of GPU for a complete, publishable 23 s film (the 17f
    micro-clips doing their work: 4–12 s per clip vs v2's ~4 s ltxv clips at 97f). v3's
    hero pass (26.1 h) is ~1.8× v2's per-film draft+production average (~14.5 h) — but
-   v3's film is 23 s vs v2's ~46 s per film, and v3's hero pass includes 6 re-rolls and
+   v3's film is 23 s vs v2's ~46 s per film, and v3's hero pass includes 7 re-rolls and
    the full SeedVR2 pass on every clip.
 2. **The 17f technique has a hero-tier tax.** wan14b renders 81f (5.06 s) clips; the
    17f shots keep ~1.06 s of each. Across the 15 hero clips, **22.2 s of finished film
