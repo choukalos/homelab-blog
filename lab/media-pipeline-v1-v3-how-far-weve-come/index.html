@@ -1,0 +1,303 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>How far we've come — media pipeline v1→v3 (Potato Wars → High Noon) — CHOUKALOS // HOMELAB</title><meta name=description content="A personal homelab portal: arcade, lab projects, occasional thoughts, and a public file drop. Static, git-published, zero trackers."><meta name=color-scheme content="dark"><link rel=stylesheet href=/css/main.min.cccca88b973044f42f41d2621c38eddbcda694d37eea4d0ad8fee071097b52ca.css><script defer data-domain=choukalos.com src=https://plausible.choukalos.com/js/script.js></script></head><body><a class=skip-link href=#main>skip to content</a><header class=site-head><div class="wrap nav-row"><a class="brand mono" href=/ aria-label=Home>CHOUKALOS<span class=brand-dim>//</span>HOMELAB</a><nav aria-label=Primary><ul class="nav mono"><li><a href=/arcade/>ARCADE</a></li><li><a href=/lab/ class=active>LAB</a></li><li><a href=/thoughts/>THOUGHTS</a></li><li><a href=/files/>FILES</a></li></ul></nav></div></header><main class=wrap id=main><article class="post card brick"><div class=brick-studs aria-hidden=true></div><header class=post-head><h1>How far we've come — media pipeline v1→v3 (Potato Wars → High Noon)</h1><p class="meta mono">2026-12-03
+· media · pipeline · high-noon · potato-wars · review</p></header><div class=prose><p><strong>Date:</strong> 2026-12-03 · <strong>Author:</strong> ai-kanban task 30 (HN3-REVIEW) · <strong>Status:</strong> lab entry</p><p>This post analyzes how much the creative media pipeline has improved across three
+generations, using <em>High Noon Duel</em> (v3, 2026-12-01..03) as the latest data point and its
+<strong>draft-vs-production delta</strong> as the centerpiece. It is an <em>extension</em> of the
+<a href=https://choukalos.com/lab/potato-wars-v2-trilogy-comparison-review/>Potato Wars v2 trilogy comparison review</a>
+(task 15, 2026-11-25): the v2 post&rsquo;s per-shot findings, measurements, and ledger figures are
+<strong>linked, not duplicated</strong> — this post reuses its numbers and adds the v3 generation, the
+High Noon draft/production comparison, and the v1→v3 verdict.</p><hr><h2 id=0-scope-method-and-url-legend>0. Scope, method, and URL legend</h2><h3 id=the-three-generations>The three generations</h3><table><thead><tr><th>Gen</th><th>What it is</th><th>When</th><th>What it proves</th></tr></thead><tbody><tr><td><strong>v1</strong></td><td>The original <em>Potato Wars</em> films (A1/A2), made on the <strong>old pipeline</strong> (pre-720p tiers, pre-M1–M5 orchestration, pre-durable-ledger resume)</td><td>2026-10-03</td><td>The A baseline — the &ldquo;how far&rdquo; in &ldquo;how far we&rsquo;ve come&rdquo;</td></tr><tr><td><strong>v2</strong></td><td>The PWV2 A/B/C controlled comparison: 8 variants (B = pure pipeline gain at draft tier; C = draft→production at wan14b + SeedVR2)</td><td>2026-11-22..25</td><td>Pipeline gain, skill evolution, draft→production delta — <strong>fully reviewed in the <a href=https://choukalos.com/lab/potato-wars-v2-trilogy-comparison-review/>v2 post</a></strong></td></tr><tr><td><strong>v3</strong></td><td><em>High Noon Duel</em>: NAS-durable film project store, approve gate before GPU spend, 4-tier flow (keyframes → animatic → draft → hero), takes ledger, reference-guided keyframe edits, crash-proofed orchestration, 5 owner feedback rounds</td><td>2026-12-01..03</td><td>The current state of the pipeline — and, via its draft vs production, the current draft→production delta</td></tr></tbody></table><h3 id=method>Method</h3><ol><li><strong>Preflight (2026-12-03):</strong> all 12 public URLs (the 10 trilogy files + both High Noon
+cuts) returned HTTP 200 with sizes recorded; the HN3-PROD dependency verified (production
+final on the NAS, published URL 200, QC evidence readable); the blog-repo guard verified
+(the <em>Kalen the Ranger v2</em> post source present on origin main before any commit).</li><li><strong>Probe:</strong> both High Noon cuts ffprobed (static ffmpeg): duration, resolution, fps,
+codecs, size. Trilogy numbers are reused from the v2 post (not re-measured).</li><li><strong>State harvest:</strong> the staged High Noon <code>state.json</code> (draft era: 5 feedback rounds,
+keyframe re-rolls, draft QC flags), the NAS project store
+(<code>/media-store/creative-studio/projects/high_noon_duel/</code> — <code>project.json</code>, <code>takes.json</code>,
+<code>production/state.json</code>, <code>production/hero_state.json</code>, <code>production/det_qc_hero.log</code>), and
+the PWV2 <code>PLAN.md</code>.</li><li><strong>Ledger sweep:</strong> <code>media_list_jobs</code> (mcp_media via the LiteLLM MCP gateway) over the
+<code>high_noon_duel</code> client prefix (status filter + prefix scan — the <code>since</code>/<code>client</code>
+filters are unreliable, a documented gotcha): <strong>116 done jobs</strong>, reconciled against the
+state files (all 20 draft job IDs + 30 hero job IDs present, 0 orphans).</li><li><strong>Vision pass (this review&rsquo;s own observations):</strong> 24 frames extracted from the two
+High Noon cuts at the two flagged shots (sh07, sh09), the frame-chained shot (sh12), the
+fall shot (sh13), and a spread of overall shots (sh01, sh05, sh11, sh15); assembled into
+six labeled 2×2 contact sheets (draft top row, production bottom row) and analyzed with
+the matrix-coder vision model in <strong>batches of 3 images per call</strong> (reading >5 images at
+once is exactly what hung the High Noon session — the hard limit is now law).</li><li><strong>Deterministic cross-checks (this review&rsquo;s own):</strong> consecutive-frame MAD (mean
+absolute frame difference) and bright-pixel profiles computed at full resolution on the
+final cuts, so motion/timing claims don&rsquo;t rest on single-frame vision samples alone.</li></ol><p><strong>Jargon</strong> (defined in the v2 post, reused here): <em>I2V</em> = image-to-video; <em>kf</em> = keyframe;
+<em>QC</em> = quality control; <em>AWN</em> = <code>ACCEPTED-WITH-NOTE</code>; <em>FLF2V</em> = first-last-frame
+image-to-video (a clip is anchored to both a start keyframe and an end keyframe);
+<em>draft/production tier</em> = the two render budgets (ltxv2b vs wan14b + SeedVR2);
+<em>17f micro-clip</em> = a shot of 17 frames (~1 s at 16 fps) — see §4.</p><h3 id=url-legend-all-12-verified-http-200-on-2026-12-03>URL legend (all 12 verified HTTP 200 on 2026-12-03)</h3><p>Trilogy (the v2 post&rsquo;s §0 legend, unchanged — all in the <code>Potato Wars Trilogy</code> folder):</p><table><thead><tr><th>Code</th><th>URL</th></tr></thead><tbody><tr><td><strong>A1</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_original.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_original.mp4</a></td></tr><tr><td><strong>A2</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-revenge-of-the-banana_original.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-revenge-of-the-banana_original.mp4</a></td></tr><tr><td><strong>B1</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_updated_draft.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_updated_draft.mp4</a></td></tr><tr><td><strong>B2</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-revenge-of-the-banana_updated_draft.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-revenge-of-the-banana_updated_draft.mp4</a></td></tr><tr><td><strong>Cd1</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_revisited_draft.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_revisited_draft.mp4</a></td></tr><tr><td><strong>Cd2</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-vegetables-strike-back_revisited_draft.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-vegetables-strike-back_revisited_draft.mp4</a></td></tr><tr><td><strong>Cd3</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-3-revenge-of-the-potato_revisited_draft.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-3-revenge-of-the-potato_revisited_draft.mp4</a></td></tr><tr><td><strong>Cp1</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_production.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_production.mp4</a></td></tr><tr><td><strong>Cp2</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-vegetables-strike-back_production.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-vegetables-strike-back_production.mp4</a></td></tr><tr><td><strong>Cp3</strong></td><td><a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-3-revenge-of-the-potato_production.mp4>https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-3-revenge-of-the-potato_production.mp4</a></td></tr></tbody></table><p>High Noon (this post&rsquo;s centerpiece):</p><table><thead><tr><th>Code</th><th>URL</th></tr></thead><tbody><tr><td><strong>HN-D</strong> (draft, ltxv2b)</td><td><a href=https://choukalos.com/files/video/high_noon_duel.mp4>https://choukalos.com/files/video/high_noon_duel.mp4</a></td></tr><tr><td><strong>HN-P</strong> (production, wan14b hero)</td><td><a href=https://choukalos.com/files/video/high_noon_duel_production.mp4>https://choukalos.com/files/video/high_noon_duel_production.mp4</a></td></tr></tbody></table><p><strong>Watch both:</strong> <a href=https://choukalos.com/files/video/high_noon_duel.mp4>HN-D draft</a> · <a href=https://choukalos.com/files/video/high_noon_duel_production.mp4>HN-P production</a> — 15 shots, ~23 s, a high-noon western duel: standoff → glare → draw → the twist (the hero&rsquo;s hog leg is <em>already up</em>) → slow-mo impact → aftermath.</p><hr><h2 id=1-executive-summary>1. Executive summary</h2><p><strong>Verdict table</strong> (one line per generation × axis; detail in §4):</p><table><thead><tr><th>Axis</th><th>v1 → v2 (the v2 post&rsquo;s finding)</th><th>v2 → v3 (this post&rsquo;s finding)</th></tr></thead><tbody><tr><td><strong>Process</strong></td><td>Consistency + verification: canonical identity prompts, pre-I2V keyframe QC, deterministic frame-diff motion checks, per-shot QC verdicts in durable state, a job ledger.</td><td>Durable <em>by construction</em>: NAS project store (state survives session crashes), <strong>approve gate before any GPU spend</strong>, takes ledger with active pointers, deterministic QC gate that <strong>overrules false vision verdicts</strong>, bounded re-rolls, and two survived crash/resume incidents.</td></tr><tr><td><strong>Model</strong></td><td>The 720p production tier <em>existed</em> for the first time (Q8_0 promotion + 2-GPU host, 2026-11-22); qwen21 keyframes; SeedVR2 upscale.</td><td><strong>Flat on purpose</strong> — the same wan14b + SeedVR2 + qwen21 stack as v2 production. The v3 delta is not a new model; it&rsquo;s what the process does <em>with</em> the same models.</td></tr><tr><td><strong>Craft</strong></td><td>One action per shot; C4 implied gags; <code>ACCEPTED-WITH-NOTE</code> as a first-class outcome.</td><td>The <strong>17f micro-clip</strong> (&ldquo;fast cutting IS the action language&rdquo; — a bad beat is an ~8 s re-roll, not a 55 min one), screen-direction lock in every prompt, reference-guided keyframe <em>edits</em> (the gun-holster saga, 5 feedback rounds), SFX J-cut audio, FLF2V end-anchors and frame-chaining at hero tier.</td></tr></tbody></table><p><strong>Bottom line:</strong> the biggest improvement between v2 and v3 is <em>process</em>, not model. The
+v3 pipeline spent its expensive GPU time <strong>once, after an approve gate</strong>, on a film whose
+storyboard had already survived five owner feedback rounds at image-only cost; it
+survived two crashes without losing state; and its deterministic QC layer caught and
+overruled two false &ldquo;static&rdquo; vision verdicts. The draft→production delta shrank in
+<em>duration</em> (−4.6 % vs v2&rsquo;s +0.8/+26.5/+28.1 %) because the draft was already 720p-class
+and the shot structure was locked — but it got <em>sharper in intent</em>: the production pass
+was a targeted fix pass (FLF2V end-anchor on sh07, tuned late-window motion prompt on
+sh09, frame-chaining on sh12), not a blanket re-render. And the honest cost: at hero
+tier, the 17f micro-clip technique renders 81-frame clips and keeps ~1.06 s of each —
+§4b quantifies what that buys and what it costs.</p><hr><h2 id=2-the-three-generations>2. The three generations</h2><h3 id=21-v1--the-a-baseline-2026-10-03-old-pipeline>2.1 v1 — the A baseline (2026-10-03, old pipeline)</h3><p>The two published originals: <a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-1-potato-wars_original.mp4>A1 <em>Potato Wars</em></a>
+(44.42 s) and <a href=https://choukalos.com/files/video/Potato%20Wars%20Trilogy/potato-wars-trilogy-2-revenge-of-the-banana_original.mp4>A2 <em>Revenge of the Banana</em></a>
+(36.33 s), both 1920×1080 h264 24 fps with AAC 44.1 kHz audio. They were made before the
+720p tiers, before the M1–M5 orchestration updates (2026-11-19), and before the durable
+job ledger&rsquo;s resume protocol was load-bearing. Their own 2026-11-04 QA had already flagged
+helmet-shape drift and a &ldquo;mossy&rdquo; helmet texture in A1, and the reconstructed plan documents
+three A2 flaws (day/night temporal jump, flattened perspective, an over-asked explosion).
+That is the baseline everything else is measured against. (Full A-side analysis: the v2
+post&rsquo;s §2–4 per-shot tables.)</p><h3 id=22-v2--the-pwv2-controlled-comparison-2026-11-2225>2.2 v2 — the PWV2 controlled comparison (2026-11-22..25)</h3><p>Eight variants across the trilogy — B (verbatim draft remakes isolating pure pipeline
+gain), Cd (evolved drafts), Cp (production finals) — 224 ledger jobs, ~43.9 h GPU,
+$0.1776 total GPU cost, owner sign-off 2026-11-24 (&ldquo;I sign off on all the drafts.&rdquo;).
+The v2 post&rsquo;s verdict stands and is <strong>not re-litigated here</strong>: pipeline gain (A→B) is
+real but modest at draft tier — <em>consistency and process</em>, not raw motion; skill
+evolution (B→C) is where the films got funnier; the production delta (Cd→Cp) is a clear
+quality step at ~$0.05 per film, with the honest caveats (SeedVR2 softens small figures;
+reusing draft keyframes inherits their defects; wan14b is not monotonically better per
+shot). Everything in that post — per-shot tables, the four-question assessment, the
+skill/pipeline commentary, the ledger summary — lives at
+<a href=https://choukalos.com/lab/potato-wars-v2-trilogy-comparison-review/>choukalos.com/lab/potato-wars-v2-trilogy-comparison-review</a>.</p><p>What v2 <em>established</em> for v3: the two-tier draft/production structure (C13), the bounded
+fix-forward budgets (C6), <code>ACCEPTED-WITH-NOTE</code> (C4), the 720p tiers, and the ~55
+min/clip wan14b 720p economics that §4b normalizes against.</p><h3 id=23-v3--high-noon-duel-2026-12-0103>2.3 v3 — High Noon Duel (2026-12-01..03)</h3><p>A 15-shot, ~23 s western duel, produced end-to-end on the current pipeline. The v3
+machinery, in the order it ran:</p><ol><li><strong>NAS-durable film project store.</strong> <code>media_project_create</code> (2026-12-01T02:08:57Z) —
+the project&rsquo;s state (script, shotplan, bible, keyframes, takes, production finals)
+lives on the NAS (<code>/media-store/creative-studio/projects/high_noon_duel/</code>), synced
+after every phase (<code>nas_sync.ok=true, pending=false</code>, 32 files at closeout). A
+session crash can no longer lose the film: the store outlives the session.</li><li><strong>Look-dev as single source of truth.</strong> 8 qwen21 images (2 character turnarounds,
+2×2 emotion grids, 4 environment plates), each vision-QC&rsquo;d and registered under
+<code>bible/</code> before any keyframe exists.</li><li><strong>Two-tier shotplan</strong> (scene → beats → micro-shots): 15 shots / 367 frames / ~22.9 s,
+with 10 of 15 shots as <strong>17f micro-clips</strong> (§4) and a screen-direction lock
+(&ldquo;El Cuervo: screen-left facing right | The Stranger: screen-right facing left&rdquo;)
+injected verbatim into every keyframe prompt.</li><li><strong>16 keyframes</strong> (15 shots + the sh07 end-frame anchor) via <strong>multi-reference
+<code>media_edit_image</code></strong> — character sheets + emotion grid + the env plate for that
+angle — never plain text-to-image for a shot containing a character.</li><li><strong>Five owner feedback rounds</strong> (2026-12-01/02) <em>before the gate</em> — the gun-holster
+saga and the SALOON sign, §4.</li><li><strong>The approve gate.</strong> <code>media_project_approve("storyboard")</code> at <strong>2026-12-02T01:27:10Z</strong>
+— recorded in <code>project.json</code> — before a single I2V job was submitted. Everything in
+steps 1–5 cost image-tier GPU only; the expensive spend started only after sign-off.</li><li><strong>4-tier flow.</strong> Keyframes → (animatic available at $0 — an ffmpeg-only stitch of the
+keyframes with the planned moves, the pipeline&rsquo;s pacing gate) → <strong>draft</strong> (15× ltxv2b
+1280×720 I2V + ACE-Step music + MMAudio gunshot J-cut @13.2 s) → <strong>hero</strong> (15× wan14b
+1280×720 81f/16fps + SeedVR2 1080p + warm_neutral LUT + grain 0.3).</li><li><strong>Takes ledger.</strong> <code>takes.json</code> records every take per shot (draft takes 1, hero takes
+101+), with active pointers and recorded failures — e.g. sh13 draft take1 (zero fall
+motion) is preserved as inactive/FAIL with take2 (seed 331) active.</li><li><strong>Crash-proofed orchestration.</strong> State written after every submit; the job ledger as
+the resume backbone. Two incidents, both survived (§4).</li></ol><hr><h2 id=3-centerpiece--high-noon-draft-vs-production>3. Centerpiece — High Noon DRAFT vs PRODUCTION</h2><h3 id=31-the-two-cuts-ffprobe-measured-2026-12-03>3.1 The two cuts (ffprobe-measured, 2026-12-03)</h3><table><thead><tr><th></th><th><a href=https://choukalos.com/files/video/high_noon_duel.mp4>HN-D draft</a></th><th><a href=https://choukalos.com/files/video/high_noon_duel_production.mp4>HN-P production</a></th></tr></thead><tbody><tr><td>Clip tier</td><td>ltxv2b 1280×720 I2V (state.json; the plan&rsquo;s &ldquo;768×512&rdquo; claim is not corroborated by state or measurement — the measured value wins)</td><td>wan14b 1280×720, 81f/16fps (5.0625 s raw clips, windows trimmed)</td></tr><tr><td>Upscale</td><td>none (1080p container from 720p clips)</td><td>SeedVR2 per-clip to 1080p (the assemble <code>upscale_each</code> stage 400&rsquo;d at ComfyUI — 3 repros — so 15 manual per-clip SeedVR2 jobs + assemble without upscale)</td></tr><tr><td>Final container</td><td>1920×1080 h264 <strong>24 fps</strong>, AAC 96 kHz stereo</td><td>1920×1080 h264 <strong>16 fps</strong>, AAC 96 kHz stereo</td></tr><tr><td>Duration</td><td><strong>23.250 s</strong></td><td><strong>22.188 s</strong> (Δ −4.6 %)</td></tr><tr><td>Size</td><td>8,564,924 B (sha256 <code>e7793da7…4966f</code>)</td><td>19,325,822 B (sha256 <code>bd5450f8…c861</code>)</td></tr><tr><td>Audio</td><td>ACE-Step music (job <code>c0359c812fbd</code>) + MMAudio gunshot SFX (<code>91444e0f4b01</code>) J-cut @13.2 s</td><td><strong>Reused</strong> — same music + same gunshot, J-cut re-timed to the hero cut&rsquo;s sh08→sh09 boundary (0.3 s pre-lap before the 13.5 s cut)</td></tr><tr><td>Final QC</td><td>deterministic gate PASS + vision PASS (3-image subagent batch)</td><td>deterministic gate PASS (<code>det_qc_hero.log</code>) + 8-point vision montage PASS; 15 per-shot verdicts: 11 PASS, 3 AWN (sh09/sh12/sh14), 1 PASS-with-trim (sh15)</td></tr></tbody></table><p>Note on audio: the plan&rsquo;s locked decision was &ldquo;SFX only, no music&rdquo; — but the published
+draft (and the production, which reuses the draft&rsquo;s audio identity) <strong>does</strong> carry the
+ACE-Step music track, per the draft&rsquo;s state.json. The measured cuts contain what the
+state records; the deviation is noted here rather than papered over.</p><p><strong>Measured timelines</strong> (production from <code>hero_state.json</code> windows at 16 fps; draft by
+scene-detection at 24 fps, ±1–2 frames):</p><table><thead><tr><th>Shot</th><th>Beat</th><th>Draft (s)</th><th>Production (s)</th></tr></thead><tbody><tr><td>sh01</td><td>Standoff (wide)</td><td>0.00–3.08</td><td>0.00–3.06</td></tr><tr><td>sh02</td><td>Glare — villain</td><td>3.08–5.17</td><td>3.06–5.12</td></tr><tr><td>sh03</td><td>Glare — hero</td><td>5.17–7.25</td><td>5.12–7.19</td></tr><tr><td>sh04</td><td>Glare — macro eyes</td><td>7.25–8.33</td><td>7.19–8.25</td></tr><tr><td>sh05</td><td>Draw — hand to grip</td><td>8.33–9.42</td><td>8.25–9.31</td></tr><tr><td>sh06</td><td>Draw — barrel clears</td><td>9.42–10.50</td><td>9.31–10.38</td></tr><tr><td><strong>sh07</strong></td><td><strong>Draw — raise to aim</strong></td><td><strong>10.50–11.58</strong></td><td><strong>10.38–11.44</strong></td></tr><tr><td>sh08</td><td>Twist — hog leg already up</td><td>11.58–13.67</td><td>11.44–13.50</td></tr><tr><td><strong>sh09</strong></td><td><strong>Twist — he fires</strong></td><td><strong>13.67–14.75</strong></td><td><strong>13.50–14.56</strong></td></tr><tr><td>sh10</td><td>Twist — muzzle macro</td><td>14.75–15.83</td><td>14.56–15.63</td></tr><tr><td>sh11</td><td>Impact — slug in (slow-mo)</td><td>15.83–16.92</td><td>15.63–16.69</td></tr><tr><td><strong>sh12</strong></td><td><strong>Impact — slug out (slow-mo)</strong></td><td><strong>16.92–18.00</strong></td><td><strong>16.69–17.75</strong></td></tr><tr><td>sh13</td><td>Impact — revolver slips</td><td>18.00–19.08</td><td>17.75–18.81</td></tr><tr><td>sh14</td><td>Impact — body drops</td><td>19.08–20.17</td><td>18.81–19.88</td></tr><tr><td>sh15</td><td>Aftermath (wide)</td><td>20.17–23.25</td><td>19.88–22.19</td></tr></tbody></table><p>The structure is identical — same 15 shots, same order, same fast-cut rhythm — which is
+what makes the delta a clean single-variable comparison (same keyframes, same edit;
+different clip tier and different targeted fixes).</p><h3 id=32-the-two-flagged-shots--and-their-fixes>3.2 The two flagged shots — and their fixes</h3><p>The draft&rsquo;s final QC (2026-12-02) passed but carried two explicit hero-pass flags:
+<strong>sh07 near-static aim</strong> and <strong>sh09 muzzle-flash timing early in clip</strong>. Both were fixed
+in the production pass by different mechanisms:</p><p><strong>sh07 — near-static aim → FLF2V end-anchor.</strong> The storyboard had already generated a
+QC-passed <em>end</em> keyframe (<code>s01_b03_sh07_end.png</code>: gun fully raised, aim true, empty
+holster, legible SALOON sign). The production render ran sh07 as FLF2V with that end
+frame as the anchor (job output <code>end_keyframe: true</code>; the MCP end_keyframe wiring was
+broken, so the job went through the direct pipeline API). This review&rsquo;s own
+deterministic check on the final cuts:</p><table><thead><tr><th></th><th>Draft (window 10.50–11.58 s)</th><th>Production (window 10.38–11.44 s)</th></tr></thead><tbody><tr><td>Consecutive-frame MAD (mean abs diff /255)</td><td><strong>0.03–0.09</strong> — genuinely static</td><td><strong>6.2–12.9</strong> — continuous motion</td></tr><tr><td>Vision (this review, 2×2 sheet)</td><td>&ldquo;near-frozen… the revolver is already at aim height in both frames; no upward draw&rdquo;</td><td>&ldquo;at t=10.60 the arm is extended with the gun low; by t=11.20 the gun is raised higher, barrel more vertical — a definite draw-to-aim&rdquo;</td></tr></tbody></table><p>The draft didn&rsquo;t just have <em>weak</em> aim motion — it had essentially none (MAD &lt; 0.1 across
+the whole window). The FLF2V anchor forced the clip to <em>arrive</em> at the approved end pose,
+and the production shot now performs the raise. (One low-res vision note, recorded for
+honesty: at 640×360 the production sh07 villain read with a different mustache/hat shape
+and a garbled sign against the draft — the recorded QC verdicts (keyframe v2 PASS,
+8-point montage consistency PASS) are the primary evidence; this is a downsampled-frame
+observation, not a finding.)</p><p><strong>sh09 — muzzle-flash timing → FLF2V + tuned late-window motion prompt.</strong> The draft&rsquo;s
+flash landed early in the clip and was spent by mid-window, so in the fast cut the
+shot&rsquo;s energy arrived before the cut could use it. The production fix was two-part:
+FLF2V (start = the sh08 pre-fire keyframe, end = the sh09 flash keyframe) <strong>plus</strong> a
+motion prompt tuned so the flash lands late in the kept window. Evidence:</p><ul><li><strong>Card&rsquo;s deterministic profile (raw hero clip):</strong> steady aim t=0–3.25 s, flash bursts
+at t≈3.4 s, sustained (185–213 bright px) through t=5.0 s; kept window <code>in=4.0</code> →
+4.0–5.06 s holds the full flash + recoil + dust to the end of the shot.</li><li><strong>This review&rsquo;s deterministic profile (final cut, full-res):</strong> the production sh09
+window&rsquo;s bright-pixel count sits at a ~78–136k baseline and jumps to <strong>1.16M/1.19M px
+at t=14.44/14.56 s — the last ~0.15 s of the window</strong>, i.e. the flash now lands at the
+<em>end</em> of the shot, right before the cut to the sh10 muzzle macro. The draft&rsquo;s window,
+by contrast, shows a small early flash (vision: a bright star at the barrel at
+t=13.80) and a flat bright profile thereafter, with the recoil/dust MAD spike (17.8)
+mid-window.</li><li><strong>Audio timing:</strong> the SFX J-cut at 13.2 s (0.3 s pre-lap before the 13.5 s
+sh08→sh09 boundary) means the <em>sound</em> of the shot leads the <em>image</em> of the flash —
+the classic western sound-first cut, now landing where the flash actually is.</li><li><strong>Vision caveat (recorded):</strong> my two production sample frames (13.70/14.30 s) both
+predate the 14.44 s burst, so the vision model reported &ldquo;no clear flash&rdquo; in them — a
+single-frame sampling artifact. The deterministic bright-pixel profile is the
+arbiter, and it confirms the fix.</li></ul><h3 id=33-sh12--frame-chaining>3.3 sh12 — frame-chaining</h3><p>The shotplan marked sh12 (slug exits the back, slow-mo) as <strong>chaining from sh11</strong>. The
+production pass did it literally: <code>media_extract_frame</code> (job <code>c62bed253b7f</code>) pulled the
+last kept-window frame of the sh11 hero clip (@t=1.0 s) and used it as sh12&rsquo;s I2V start.
+After two failed takes, take3 (seed 432) held the chain; the recorded verdict is AWN —
+&ldquo;chain continuity HOLDS (wound location + black duster coat consistent across
+sh11-end → sh12 frames; start frame = extracted sh11 end frame, chain criterion met)&rdquo;,
+with the head-ramp darkness (luma 13.2 @t0 → 25.7 @0.25 s) trimmed by <code>in=0.3</code>. This
+review&rsquo;s 2×2 sheet confirms it: the production sh12 start frame is <em>nearly the same
+frame</em> as the sh11 end frame (the chain is visible to the eye), while the draft&rsquo;s
+sh11→sh12 cut is a normal shot-to-shot jump (front-chest impact → back-exit against
+sky). The cost, also visible: the production pair is darker and lower-contrast than the
+draft&rsquo;s (the dark coat against the bright impact — mitigated by the warm_neutral LUT and
+the 1.06 s fast cut, and recorded on the card).</p><h3 id=34-the-rest-of-the-cut--per-shot-vision-deltas-this-review>3.4 The rest of the cut — per-shot vision deltas (this review)</h3><p>From the six 2×2 contact sheets (draft top row, production bottom row; matrix-coder
+vision, 3 images per call):</p><ul><li><strong>sh13 (the fall).</strong> Production: &ldquo;a smoother, continuous forward collapse — the body
+leans and drops, the arm/gun angle shifts, the face stays sharp and consistent.&rdquo;
+Draft sample frames read choppy (a static crouch, then a head-down jump) — though the
+draft&rsquo;s <em>recorded</em> take2 QC is PASS (explicit-collapse prompt after take1&rsquo;s zero-motion
+FAIL), so the draft&rsquo;s motion is in the clip, not necessarily in my two sample frames.
+Both versions leave the literal &ldquo;revolver slips out of the hand&rdquo; implied rather than
+shown (the gun stays in the hand; the drop reads via the body + the sh14 tumble).</li><li><strong>sh01 (standoff) / sh11 (impact).</strong> The surprising one: <strong>the draft reads <em>sharper</em>
+in these samples</strong> — crisp wood texture and bright sky in sh01, a clearly defined
+embedded slug with crisp radiating blood in sh11 — while the production is softer and
+flatter (underexposed left buildings; the sh11 blood a diffuse dark smear, the slug a
+dim out-of-focus dot). This is the same SeedVR2 small-detail softening the v2 post
+documented on the F2 Fruit Squadron and F3 toy ship, now visible on a macro impact
+beat. The production&rsquo;s wins are elsewhere (motion, continuity, §3.2–3.3); its texture
+cost is real.</li><li><strong>sh15 (aftermath).</strong> Production wins clearly: the draft is dominated by a large,
+over-bright, blurry smoke plume that obscures the body; the production has only a
+faint haze, so the body, boots, and the dropped revolver read clearly — better
+continuity with the fall beat and a cleaner ending. (The production window was trimmed
+3.06→2.4 s so a partial foot entering frame at t≈2.5 s never makes the cut — the
+owner&rsquo;s round-2 &ldquo;villain alone&rdquo; intent, honored in the kept window.)</li><li><strong>sh05 (hand at the holster).</strong> Draft sharper ECU (crisp hand, leather, buckle);
+production a touch softer but compositionally consistent.</li></ul><p><strong>Overall motion/continuity lift.</strong> The production cut&rsquo;s gains are concentrated exactly
+where the draft was weakest: the two flagged shots (static aim → performed aim;
+early-spent flash → late-landing flash), the chained slow-mo pair (sh11→sh12), and the
+fall (sh13). Character identity and screen direction hold across all 15 shots in both
+cuts (the 8-point montage verdict; the screen-direction lock did its job — no
+left/right flips across cuts). The production cut is the version to publish; the draft
+cut is the version that <em>proved the film worked</em> for ~3 minutes of GPU.</p><hr><h2 id=4-the-verdict--how-much-have-we-improved-and-in-what-axis>4. The verdict — how much have we improved, and in what axis</h2><p>Splitting the v1→v3 improvement into <strong>process / model / craft</strong> (the model axis is
+deliberately the boring one — see §4b for the economics):</p><h3 id=41-process--the-biggest-gain>4.1 PROCESS — the biggest gain</h3><ul><li><strong>State that outlives the session.</strong> v1 state was a task-directory <code>state.json</code>; v2
+state was per-card <code>state.json</code> files archived to the NAS after the fact; v3 state is
+the <strong>NAS-durable project store</strong>, synced after every phase (32 files, <code>pending=false</code>).
+The film&rsquo;s entire history — script, shotplan, bible, 16 keyframes, takes, both finals,
+both QC logs — is queryable after the fact, which is what made this review possible
+without re-deriving anything.</li><li><strong>The approve gate before GPU spend.</strong> Storyboard approved 2026-12-02T01:27:10Z —
+<em>after</em> five owner feedback rounds and <em>before</em> any I2V job. The 47 keyframe/lookdev
+jobs (2,595 s GPU, $0.061) and all the re-rolls in §4.3 happened at image-tier cost.
+The 20.8 h of wan14b spend started only after sign-off. In v1/v2 the expensive render
+was the first place problems were found; in v3 it&rsquo;s the last.</li><li><strong>Takes ledger.</strong> Every take per shot is recorded with active pointers and recorded
+failures (sh13 draft take1 FAIL preserved with take2 active; hero re-rolls 417/422/425/
+429/432/435 all in <code>takes.json</code>). &ldquo;Which take shipped, and why not the others&rdquo; is an
+auditable question with a durable answer.</li><li><strong>Deterministic QC that overrules vision.</strong> The production pass&rsquo;s deterministic
+consecutive-frame MAD <strong>overruled two false &ldquo;static&rdquo; vision verdicts</strong> (sh01:
+MAD [3.77, 2.10, 1.71, 1.00]; sh04: MAD [3.18, 1.81, 1.50, 0.80] with a localized
+33/255 max at the temple — the designed sweat drop). v2 had deterministic checks; v3
+treats them as the <em>tie-breaker of record</em> when vision and pixels disagree — and this
+review used the same method to settle the sh09 flash question (§3.2).</li><li><strong>Bounded re-rolls.</strong> Hero pass: 22 wan14b jobs for 15 shots — 6 re-rolls total
+(sh07 ×2, sh09 ×3, sh12 ×3, sh15 ×3 counting the adopted take), every one recorded
+with its seed and verdict. No shot burned unbounded GPU.</li><li><strong>Crash/resume survival — two incidents, both survived:</strong><ol><li><strong>Batch-D queue flush</strong> (2026-12-01): 4 jobs submitted OK, never appeared in the
+ledger (queue flush); detected by the ledger-absent check, resubmitted, no
+duplicates (the sh12 keyframe&rsquo;s &ldquo;resubmitted — first submission lost to queue flush&rdquo;
+note is the record).</li><li><strong>Session hang</strong> (2026-12-02): the draft&rsquo;s final-QC vision pass read >5 images at
+once and the session hung; resumed with subagent-delegated <strong>3-image</strong> vision
+batches (&lt;120 s budget). The 3-image cap is now a hard rule in this workflow — and
+is exactly how this review ran its own vision pass.
+Neither incident lost state: the store + ledger made both resumable, which is the
+whole point of the crash-proofing (R1–R6).</li></ol></li></ul><h3 id=42-model--flat-by-design>4.2 MODEL — flat, by design</h3><p>The v3 production tier is the <strong>same stack as v2 production</strong>: wan14b (Q8_0) 1280×720
+81f/16fps, SeedVR2 1080p, qwen21 keyframes, ltxv2b drafts. No new model appears in the
+v3 delta. What <em>did</em> change is what the process does with the same models:</p><ul><li><strong>FLF2V end-anchors</strong> (sh07 aim, sh09 flash) — a capability the v2 trilogy never
+needed (its beats were one-action-per-shot tableaux) and which v3 uses to <em>guarantee
+the end pose</em> of action shots.</li><li><strong>Reference-guided keyframe edits</strong> — <code>media_edit_image</code> with a QC-passed reference
+(the villain turnaround, the sh05_v5 close-up) instead of re-rolling text-to-image.
+The gun-holster saga (§4.3) is the evidence: plain text generation failed the
+&ldquo;fully-seated gun&rdquo; brief <strong>three times in a row</strong> (barrel exposed / half-drawn), and
+the reference-guided edit solved it — then had to be <em>re</em>-referenced (against sh05_v5)
+when the first edit overcorrected to an empty holster.</li><li><strong>Frame-chaining</strong> (sh12) — a clip&rsquo;s start frame is literally the previous clip&rsquo;s end
+frame, so the slow-mo pair can&rsquo;t drift.</li></ul><h3 id=43-craft--the-new-axis>4.3 CRAFT — the new axis</h3><ul><li><strong>The 17f micro-clip technique — a named v3 craft win.</strong> The shotplan&rsquo;s own words:
+<em>&ldquo;the action is built from very short micro-clips (17f ≈ 1 s each) stitched into fast
+cuts — one physical beat per clip. Fast cutting IS the action language, each clip is
+cheap to generate, and a bad beat is a ~8 s re-roll, not a 55 min one.&rdquo;</em> 10 of 15
+shots are 17f (51% of runtime is the 11-shot draw/fire/impact core). The economics at
+draft tier are the proof: <strong>the entire 15-clip draft I2V pass cost 78 s of GPU</strong>
+(4–12 s per clip). At hero tier the same technique costs more than it saves (§4b) —
+but the <em>craft</em> property (a bad beat is a bounded, cheap re-roll; the edit is the
+action) is what made a 23 s action film tractable at all.</li><li><strong>Five owner feedback rounds, all before the gate.</strong> The gun-holster saga, round by
+round (state.json notes): R1 (12-01) — 8 shots regenerated: single gun / empty
+holster after the draw, consistent legible SALOON sign, sh08 = sh09&rsquo;s aim geometry
+pre-fire, sh15 = villain face-down alone. R2 (12-02) — sh02 (gun flush, SALOON spelled
+correctly), sh05 (single barrel — v1 had an extra barrel), sh07_end (empty holster +
+SALOON). R3 (12-02) — the gun must be <strong>muzzle-down</strong> in the holster (sh02 v4, sh05
+v3). R4 (12-02) — the gun must look <strong>fully in</strong> the holster like the turnaround:
+text-gen failed 3× → reference-guided edits (sh02 v6, sh05 v5) + the villain-side
+plate regenerated with a legible SALOON sign (v1&rsquo;s sign was the garbled
+&ldquo;MUADIG IBLKEE&rdquo;). R5 (12-02) — sh02 v6&rsquo;s holster was <em>empty</em> (the edit overcorrected)
+→ reference-guided edit using the QC-passed sh05_v5 close-up as reference → <strong>sh02 v7
+PASS</strong> (grip/cylinder/frame visible above the rim, barrel hidden, SALOON intact).
+Final re-roll counts: <strong>sh02 v7, sh05 v5, 8 shots at v2, sh07_end v2</strong> — 47
+keyframe/lookdev jobs in the ledger.</li><li><strong>Screen-direction lock.</strong> Injected verbatim into every keyframe prompt; the
+two-character wides (sh01/sh15) got both character sheets as references. Result: no
+left/right flips across 15 cuts in either version (montage verdict).</li><li><strong>SFX J-cut audio.</strong> The gunshot at 13.2 s — 0.3 s <em>before</em> the 13.5 s sh08→sh09
+boundary — leads the flash that now lands at the end of sh09 (§3.2). Sound-first
+cutting, timed to the <em>measured</em> hero-cut boundary, not the plan&rsquo;s.</li></ul><h3 id=44-the-one-line-verdict>4.4 The one-line verdict</h3><p><strong>We&rsquo;ve improved most in process, second in craft, and not at all in model — and that&rsquo;s
+the right shape.</strong> The v2 post found the pipeline gain was &ldquo;consistency and process, not
+raw motion&rdquo;; v3 is what happens when the process gets durable, gated, and auditable:
+the expensive spend happens once, after sign-off, on a storyboard that already survived
+five rounds of owner feedback; crashes stop being losses; and QC has a tie-breaker of
+record. The model did the same job it did in v2 — and the honest texture costs (§3.4,
+§5) are the same honest costs.</p><hr><h2 id=4b-cost--time-per-film--three-generations>4b. Cost / time per film — three generations</h2><p>Ledger <code>cost_usd</code> is <strong>GPU cost</strong> (matrix pricing); LLM spend (vision/QC calls) is not
+in the ledger and is not included. v1 has no ledger data (the ledger&rsquo;s 14-day retention
+long since expired — its jobs are unmeasurable, which is itself part of the v1→v3
+story). v2 figures are reused from the v2 post&rsquo;s ledger sweep (2026-11-25); v3 figures
+are this review&rsquo;s sweep (2026-12-03).</p><table><thead><tr><th></th><th>v1 (old pipeline)</th><th>v2 (PWV2)</th><th>v3 (High Noon)</th></tr></thead><tbody><tr><td>Films / variants</td><td>2 films / 2 variants (A1, A2)</td><td>3 films / 8 variants (A reused; B1/B2, Cd1–3, Cp1–3)</td><td>1 film / 2 variants (HN-D, HN-P)</td></tr><tr><td>Finished runtime</td><td>80.8 s (44.42 + 36.33)</td><td>403.3 s across 10 cuts</td><td>45.4 s (23.25 + 22.19)</td></tr><tr><td>Ledger jobs</td><td>n/a (pre-ledger)</td><td>224 done</td><td>116 done (+4 error/killed: 3 upscale repros + 1 killed probe)</td></tr><tr><td>GPU time (Σ duration_s)</td><td>n/a</td><td>~43.9 h</td><td>26.84 h (96,635 s)</td></tr><tr><td>GPU cost (Σ cost_usd)</td><td>n/a</td><td>$0.1776</td><td>$0.1143</td></tr><tr><td>Per film (all variants)</td><td>n/a</td><td>~14.6 h / $0.059</td><td>26.8 h / $0.114</td></tr><tr><td>Per variant</td><td>n/a</td><td>~5.5 h / $0.022</td><td>13.4 h / $0.057</td></tr></tbody></table><p>The v3 breakdown (this review&rsquo;s sweep):</p><table><thead><tr><th>Phase</th><th>Jobs</th><th>GPU</th><th>Cost</th></tr></thead><tbody><tr><td>Look-dev (qwen21)</td><td>9</td><td>0.10 h</td><td>$0.011</td></tr><tr><td>Keyframes + 5 feedback rounds (qwen21 edit)</td><td>38</td><td>0.62 h</td><td>$0.050</td></tr><tr><td>Draft pass (16 ltxv clips + music + SFX + 2 assembles)</td><td>20</td><td><strong>0.05 h (173 s)</strong></td><td>$0.003</td></tr><tr><td>Hero pass (22 wan14b clips incl. 6 re-rolls + assembles + extract + QC)</td><td>27</td><td>20.79 h</td><td>$0.009</td></tr><tr><td>Hero upscale (15 SeedVR2 + 1 test)</td><td>16</td><td>5.28 h</td><td>$0.041</td></tr><tr><td>QC montages</td><td>6</td><td>~0 h</td><td>$0.000</td></tr></tbody></table><p>Two honest observations the table supports:</p><ol><li><strong>The draft got dramatically cheaper; the hero got deliberately targeted.</strong> v3&rsquo;s
+draft pass is 173 s of GPU for a complete, publishable 23 s film (the 17f
+micro-clips doing their work: 4–12 s per clip vs v2&rsquo;s ~4 s ltxv clips at 97f). v3&rsquo;s
+hero pass (26.1 h) is ~1.8× v2&rsquo;s per-film draft+production average (~14.5 h) — but
+v3&rsquo;s film is 23 s vs v2&rsquo;s ~46 s per film, and v3&rsquo;s hero pass includes 6 re-rolls and
+the full SeedVR2 pass on every clip.</li><li><strong>The 17f technique has a hero-tier tax.</strong> wan14b renders 81f (5.06 s) clips; the
+17f shots keep ~1.06 s of each. Across the 15 hero clips, <strong>22.2 s of finished film
+came from 75.9 s of rendered hero video — ~29% kept, ~71% trimmed away</strong> (the 33/49f
+bookend shots keep 41–60%). That is the price of &ldquo;fast cutting IS the action
+language&rdquo; at hero tier: the re-roll is cheap <em>in edit</em>, but every 55-minute render
+mostly renders frames the cut won&rsquo;t show. At draft tier the same structure costs
+78 s total — which is exactly why the 4-tier flow (draft at 17f, hero only on the
+approved structure) is the economic shape of v3.</li></ol><hr><h2 id=5-honesty-corner>5. Honesty corner</h2><p>What is still imperfect:</p><ol><li><strong>Single-frame sampling (again).</strong> This review&rsquo;s vision pass samples two frames per
+flagged shot and one per overall shot. The sh09 &ldquo;no clear flash&rdquo; vision report and
+the choppy sh13 draft both turned out to be sampling artifacts (the deterministic
+profiles in §3.2/§3.4 are the arbiters). Motion claims here lean on the cards'
+recorded clip-level QC + this review&rsquo;s deterministic MAD/bright-pixel checks, not on
+the vision frames alone.</li><li><strong>SeedVR2 softness is still the production tier&rsquo;s visible cost.</strong> The v2 post
+documented it on small figures; this review sees it on macro impact beats (sh11&rsquo;s
+slug reads as a dim out-of-focus dot in production vs a crisp one in the draft) and
+on the sh12 pair (dark, low-contrast). Upscaling is not a detail source.</li><li><strong>The literal &ldquo;revolver slips from the hand&rdquo; beat is implied, not shown, in both
+versions</strong> — the gun stays in the hand through the fall; the beat survives via the
+body&rsquo;s collapse + the sh14 tumble + SFX. Same class of C4 implied-beat adoption as
+the v2 trilogy.</li><li><strong>The plan&rsquo;s &ldquo;SFX only, no music&rdquo; decision did not ship</strong> — the published draft (and
+the production, which reuses its audio) carries the ACE-Step music track. Recorded
+here from state.json + the measured cuts, not assumed.</li><li><strong>The plan&rsquo;s &ldquo;768×512 draft&rdquo; claim is not corroborated</strong> — state.json records ltxv2b
+1280×720 and the measured container is 1920×1080. The measured/state values are used
+throughout; plan claims lose to measurements (a rule the v2 post also applied to
+A1&rsquo;s resolution).</li><li><strong>The hero-tier trim tax is real</strong> (§4b): ~71% of the hero I2V GPU rendered frames
+the final cut trims away. If v4 wants 17f-native hero rendering, that&rsquo;s a model/pipeline
+change, not a prompt one.</li><li><strong>The assemble <code>upscale_each</code> stage is broken</strong> (400 at ComfyUI <code>/prompt</code>, 3
+repros, deterministic) — the per-clip SeedVR2 fallback worked and is now the
+documented path, but the pipeline fault itself is unfixed (flagged to the owner by
+the HN3-PROD task).</li><li><strong>v1 is unmeasurable.</strong> No ledger data survives for the 2026-10-03 originals; the
+v1 row of the §4b table is honest about that rather than estimated.</li><li><strong>The vision model&rsquo;s low-res identity notes on sh07</strong> (§3.2) are recorded but not
+treated as findings — the recorded QC verdicts (keyframe v2 PASS, 8-point montage
+PASS) stand.</li><li><strong>Nothing new was published.</strong> All 12 videos are public from their own cards; this
+post only links them. The post itself is committed to the blog repo and archived to
+the NAS project store.</li></ol><hr><h2 id=6-sources>6. Sources</h2><p><strong>Public cuts (all 12 HTTP 200 at preflight 2026-12-03, sizes recorded):</strong> the §0 URL
+legend — A1/A2/B1/B2/Cd1/Cd2/Cd3/Cp1/Cp2/Cp3 (trilogy folder) +
+<a href=https://choukalos.com/files/video/high_noon_duel.mp4>HN-D</a> (8,564,924 B, sha256
+<code>e7793da7…4966f</code>, matches the draft&rsquo;s publish record) +
+<a href=https://choukalos.com/files/video/high_noon_duel_production.mp4>HN-P</a> (19,325,822 B,
+sha256 <code>bd5450f8…c861</code>, matches the production publish record; draft untouched,
+last-modified 2026-12-02).</p><p><strong>High Noon state (QC verdicts, timelines, job IDs, audio records, feedback rounds):</strong></p><ul><li>Staged: <code>/files/7/high_noon_duel/state.json</code> (draft era — 5 feedback rounds, keyframe
+re-rolls, draft QC flags, publish record), <code>plan.md</code> (pre-production plan, 17f
+micro-clip technique, SFX-only decision), <code>shotplan.json</code> (15 shots, 367f,
+screen-direction lock, per-shot prompts), <code>takes.json</code> (draft takes).</li><li>NAS project store: <code>/media-store/creative-studio/projects/high_noon_duel/</code> —
+<code>project.json</code> (approve gate 2026-12-02T01:27:10Z, asset registry, nas_sync),
+<code>takes.json</code> (draft + hero takes, active pointers), <code>production/state.json</code> (hero
+phase, publish record), <code>production/hero_state.json</code> (per-shot hero verdicts,
+windows, re-rolls), <code>production/det_qc_hero.log</code> (deterministic final QC + 15
+per-shot verdicts), <code>production/final_draft_v2.mp4</code> + <code>production/final_production.mp4</code>
+(the two cuts probed in §3.1).</li><li>PWV2: <code>/files/7/potato-wars-v2/PLAN.md</code> (execution contract) and
+<code>/media-store/potato-wars-v2/{b1,b2,c1,c2,c3,c1-draft,c2-draft,c3-draft}/</code> (state
+files; measurements reused from the v2 post, not re-measured).</li></ul><p><strong>Ledger:</strong> <code>media_list_jobs</code> (mcp_media via the LiteLLM MCP gateway), status filter +
+<code>high_noon_duel</code> client-prefix scan (the <code>since</code>/<code>client</code> filters are unreliable —
+documented gotcha), 2026-12-03: 116 done jobs (window 2026-11-30→2026-12-03) + 4
+error/killed; reconciled against the state files (all 20 draft + 30 hero job IDs
+present; 0 orphans). The batch-D queue-flush jobs (4) and the sh12 keyframe&rsquo;s first
+submission are the documented ledger-absent jobs.</p><p><strong>This review&rsquo;s vision + deterministic pass (2026-12-03):</strong> 24 frames (static ffmpeg,
+at the §3.1 timeline points) → 6 labeled 2×2 contact sheets → matrix-coder vision via
+the LiteLLM proxy (base64, <strong>3 images per call</strong>, 2 calls) → reports retained in the
+task working directory; deterministic consecutive-frame MAD + bright-pixel profiles at
+full resolution on both final cuts (§3.2/§3.4 numbers).</p><p><strong>The v2 post (extended, not duplicated):</strong>
+<a href=https://choukalos.com/lab/potato-wars-v2-trilogy-comparison-review/>choukalos.com/lab/potato-wars-v2-trilogy-comparison-review</a>
+— v2 per-shot tables, the four-question assessment, the skill/pipeline commentary
+(R1–R5, C1–C14, M1–M5, 720p tiers, qwen21, SeedVR2), and the v2 ledger summary (224
+jobs, ~43.9 h, $0.1776) that §4b reuses.</p><p><strong>Timeline anchors:</strong> qwen21 default 2026-09-23 · A1/A2 published 2026-10-03 · 720p
+VRAM-gate failure 2026-10-25 · 2-GPU host 2026-11-14 · M1–M5 + C-lessons landed
+2026-11-19 · Q8_0 promotion + 720p enablement 2026-11-22 · PWV2 drafts 2026-11-22/23 ·
+owner sign-off 2026-11-24 · PWV2 production finals 2026-11-24/25 · High Noon project
+created 2026-12-01 · storyboard approved 2026-12-02T01:27:10Z · High Noon draft
+published 2026-12-02 · High Noon production published 2026-12-03.</p></div></article></main><footer class=site-foot><div class="wrap foot-row mono"><span>CHOUKALOS // HOMELAB</span>
+<span class=foot-dim>static · git-published · no cookies · no trackers</span>
+<span class=foot-rev id=portal-rev aria-hidden=true></span></div></footer><script src=/js/status.min.d7d258b60bfd7719e52ca8c13f6ef8eba8d2554db832a700196af3f796f4b5d9.js defer></script></body></html>
