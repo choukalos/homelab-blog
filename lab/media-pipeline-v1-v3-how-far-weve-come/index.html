@@ -163,14 +163,14 @@ without re-deriving anything.</li><li><strong>The approve gate before GPU spend.
 jobs (2,595 s GPU, $0.061) and all the re-rolls in §4.3 happened at image-tier cost.
 The 20.8 h of wan14b spend started only after sign-off. In v1/v2 the expensive render
 was the first place problems were found; in v3 it&rsquo;s the last.</li><li><strong>Takes ledger.</strong> Every take per shot is recorded with active pointers and recorded
-failures (sh13 draft take1 FAIL preserved with take2 active; hero re-rolls 417/422/425/
+failures (sh13 draft take1 FAIL preserved with take2 active; hero re-rolls 417/419/422/425/
 429/432/435 all in <code>takes.json</code>). &ldquo;Which take shipped, and why not the others&rdquo; is an
 auditable question with a durable answer.</li><li><strong>Deterministic QC that overrules vision.</strong> The production pass&rsquo;s deterministic
 consecutive-frame MAD <strong>overruled two false &ldquo;static&rdquo; vision verdicts</strong> (sh01:
 MAD [3.77, 2.10, 1.71, 1.00]; sh04: MAD [3.18, 1.81, 1.50, 0.80] with a localized
 33/255 max at the temple — the designed sweat drop). v2 had deterministic checks; v3
 treats them as the <em>tie-breaker of record</em> when vision and pixels disagree — and this
-review used the same method to settle the sh09 flash question (§3.2).</li><li><strong>Bounded re-rolls.</strong> Hero pass: 22 wan14b jobs for 15 shots — 6 re-rolls total
+review used the same method to settle the sh09 flash question (§3.2).</li><li><strong>Bounded re-rolls.</strong> Hero pass: 22 wan14b jobs for 15 shots — 7 re-rolls total
 (sh07 ×2, sh09 ×3, sh12 ×3, sh15 ×3 counting the adopted take), every one recorded
 with its seed and verdict. No shot burned unbounded GPU.</li><li><strong>Crash/resume survival — two incidents, both survived:</strong><ol><li><strong>Batch-D queue flush</strong> (2026-12-01): 4 jobs submitted OK, never appeared in the
 ledger (queue flush); detected by the ledger-absent check, resubmitted, no
@@ -190,11 +190,11 @@ The gun-holster saga (§4.3) is the evidence: plain text generation failed the
 &ldquo;fully-seated gun&rdquo; brief <strong>three times in a row</strong> (barrel exposed / half-drawn), and
 the reference-guided edit solved it — then had to be <em>re</em>-referenced (against sh05_v5)
 when the first edit overcorrected to an empty holster.</li><li><strong>Frame-chaining</strong> (sh12) — a clip&rsquo;s start frame is literally the previous clip&rsquo;s end
-frame, so the slow-mo pair can&rsquo;t drift.</li></ul><h3 id=43-craft--the-new-axis>4.3 CRAFT — the new axis</h3><ul><li><strong>The 17f micro-clip technique — a named v3 craft win.</strong> The shotplan&rsquo;s own words:
+frame, so the slow-mo pair can&rsquo;t drift.</li></ul><h3 id=43-craft--the-new-axis>4.3 CRAFT — the new axis</h3><ul><li><strong>The 17f micro-clip technique — a named v3 craft win.</strong> The pre-production plan&rsquo;s own words (plan.md):
 <em>&ldquo;the action is built from very short micro-clips (17f ≈ 1 s each) stitched into fast
 cuts — one physical beat per clip. Fast cutting IS the action language, each clip is
 cheap to generate, and a bad beat is a ~8 s re-roll, not a 55 min one.&rdquo;</em> 10 of 15
-shots are 17f (51% of runtime is the 11-shot draw/fire/impact core). The economics at
+shots are 17f (51% of runtime is the 10-shot draw/fire/impact core, sh05–sh14 = 186/367 f). The economics at
 draft tier are the proof: <strong>the entire 15-clip draft I2V pass cost 78 s of GPU</strong>
 (4–12 s per clip). At hero tier the same technique costs more than it saves (§4b) —
 but the <em>craft</em> property (a bad beat is a bounded, cheap re-roll; the edit is the
@@ -225,11 +225,11 @@ record. The model did the same job it did in v2 — and the honest texture costs
 in the ledger and is not included. v1 has no ledger data (the ledger&rsquo;s 14-day retention
 long since expired — its jobs are unmeasurable, which is itself part of the v1→v3
 story). v2 figures are reused from the v2 post&rsquo;s ledger sweep (2026-11-25); v3 figures
-are this review&rsquo;s sweep (2026-12-03).</p><table><thead><tr><th></th><th>v1 (old pipeline)</th><th>v2 (PWV2)</th><th>v3 (High Noon)</th></tr></thead><tbody><tr><td>Films / variants</td><td>2 films / 2 variants (A1, A2)</td><td>3 films / 8 variants (A reused; B1/B2, Cd1–3, Cp1–3)</td><td>1 film / 2 variants (HN-D, HN-P)</td></tr><tr><td>Finished runtime</td><td>80.8 s (44.42 + 36.33)</td><td>403.3 s across 10 cuts</td><td>45.4 s (23.25 + 22.19)</td></tr><tr><td>Ledger jobs</td><td>n/a (pre-ledger)</td><td>224 done</td><td>116 done (+4 error/killed: 3 upscale repros + 1 killed probe)</td></tr><tr><td>GPU time (Σ duration_s)</td><td>n/a</td><td>~43.9 h</td><td>26.84 h (96,635 s)</td></tr><tr><td>GPU cost (Σ cost_usd)</td><td>n/a</td><td>$0.1776</td><td>$0.1143</td></tr><tr><td>Per film (all variants)</td><td>n/a</td><td>~14.6 h / $0.059</td><td>26.8 h / $0.114</td></tr><tr><td>Per variant</td><td>n/a</td><td>~5.5 h / $0.022</td><td>13.4 h / $0.057</td></tr></tbody></table><p>The v3 breakdown (this review&rsquo;s sweep):</p><table><thead><tr><th>Phase</th><th>Jobs</th><th>GPU</th><th>Cost</th></tr></thead><tbody><tr><td>Look-dev (qwen21)</td><td>9</td><td>0.10 h</td><td>$0.011</td></tr><tr><td>Keyframes + 5 feedback rounds (qwen21 edit)</td><td>38</td><td>0.62 h</td><td>$0.050</td></tr><tr><td>Draft pass (16 ltxv clips + music + SFX + 2 assembles)</td><td>20</td><td><strong>0.05 h (173 s)</strong></td><td>$0.003</td></tr><tr><td>Hero pass (22 wan14b clips incl. 6 re-rolls + assembles + extract + QC)</td><td>27</td><td>20.79 h</td><td>$0.009</td></tr><tr><td>Hero upscale (15 SeedVR2 + 1 test)</td><td>16</td><td>5.28 h</td><td>$0.041</td></tr><tr><td>QC montages</td><td>6</td><td>~0 h</td><td>$0.000</td></tr></tbody></table><p>Two honest observations the table supports:</p><ol><li><strong>The draft got dramatically cheaper; the hero got deliberately targeted.</strong> v3&rsquo;s
+are this review&rsquo;s sweep (2026-12-03).</p><table><thead><tr><th></th><th>v1 (old pipeline)</th><th>v2 (PWV2)</th><th>v3 (High Noon)</th></tr></thead><tbody><tr><td>Films / variants</td><td>2 films / 2 variants (A1, A2)</td><td>3 films / 8 variants (A reused; B1/B2, Cd1–3, Cp1–3)</td><td>1 film / 2 variants (HN-D, HN-P)</td></tr><tr><td>Finished runtime</td><td>80.8 s (44.42 + 36.33)</td><td>403.3 s across 10 cuts</td><td>45.4 s (23.25 + 22.19)</td></tr><tr><td>Ledger jobs</td><td>n/a (pre-ledger)</td><td>224 done</td><td>116 done (+4 error/killed: 3 upscale repros + 1 killed probe)</td></tr><tr><td>GPU time (Σ duration_s)</td><td>n/a</td><td>~43.9 h</td><td>26.84 h (96,635 s)</td></tr><tr><td>GPU cost (Σ cost_usd)</td><td>n/a</td><td>$0.1776</td><td>$0.1143</td></tr><tr><td>Per film (all variants)</td><td>n/a</td><td>~14.6 h / $0.059</td><td>26.8 h / $0.114</td></tr><tr><td>Per variant</td><td>n/a</td><td>~5.5 h / $0.022</td><td>13.4 h / $0.057</td></tr></tbody></table><p>The v3 breakdown (this review&rsquo;s sweep):</p><table><thead><tr><th>Phase</th><th>Jobs</th><th>GPU</th><th>Cost</th></tr></thead><tbody><tr><td>Look-dev (qwen21)</td><td>9</td><td>0.10 h</td><td>$0.011</td></tr><tr><td>Keyframes + 5 feedback rounds (qwen21 edit)</td><td>38</td><td>0.62 h</td><td>$0.050</td></tr><tr><td>Draft pass (16 ltxv clips + music + SFX + 2 assembles)</td><td>20</td><td><strong>0.05 h (173 s)</strong></td><td>$0.003</td></tr><tr><td>Hero pass (22 wan14b clips incl. 7 re-rolls + assembles + extract + QC)</td><td>27</td><td>20.79 h</td><td>$0.009</td></tr><tr><td>Hero upscale (15 SeedVR2 + 1 test)</td><td>16</td><td>5.28 h</td><td>$0.041</td></tr><tr><td>QC montages</td><td>6</td><td>~0 h</td><td>$0.000</td></tr></tbody></table><p>Two honest observations the table supports:</p><ol><li><strong>The draft got dramatically cheaper; the hero got deliberately targeted.</strong> v3&rsquo;s
 draft pass is 173 s of GPU for a complete, publishable 23 s film (the 17f
 micro-clips doing their work: 4–12 s per clip vs v2&rsquo;s ~4 s ltxv clips at 97f). v3&rsquo;s
 hero pass (26.1 h) is ~1.8× v2&rsquo;s per-film draft+production average (~14.5 h) — but
-v3&rsquo;s film is 23 s vs v2&rsquo;s ~46 s per film, and v3&rsquo;s hero pass includes 6 re-rolls and
+v3&rsquo;s film is 23 s vs v2&rsquo;s ~46 s per film, and v3&rsquo;s hero pass includes 7 re-rolls and
 the full SeedVR2 pass on every clip.</li><li><strong>The 17f technique has a hero-tier tax.</strong> wan14b renders 81f (5.06 s) clips; the
 17f shots keep ~1.06 s of each. Across the 15 hero clips, <strong>22.2 s of finished film
 came from 75.9 s of rendered hero video — ~29% kept, ~71% trimmed away</strong> (the 33/49f
