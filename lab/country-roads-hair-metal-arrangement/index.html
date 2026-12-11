@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Take Me Home, Country Roads — as an 80s hair-metal anthem — CHOUKALOS // HOMELAB</title><meta name=description content="A personal homelab portal: arcade, lab projects, occasional thoughts, and a public file drop. Static, git-published, zero trackers."><meta name=color-scheme content="dark"><link rel=stylesheet href=/css/main.min.cccca88b973044f42f41d2621c38eddbcda694d37eea4d0ad8fee071097b52ca.css><script defer data-domain=choukalos.com src=https://plausible.choukalos.com/js/script.js></script></head><body><a class=skip-link href=#main>skip to content</a><header class=site-head><div class="wrap nav-row"><a class="brand mono" href=/ aria-label=Home>CHOUKALOS<span class=brand-dim>//</span>HOMELAB</a><nav aria-label=Primary><ul class="nav mono"><li><a href=/arcade/>ARCADE</a></li><li><a href=/lab/ class=active>LAB</a></li><li><a href=/thoughts/>THOUGHTS</a></li><li><a href=/files/>FILES</a></li></ul></nav></div></header><main class=wrap id=main><article class="post card brick"><div class=brick-studs aria-hidden=true></div><header class=post-head><h1>Take Me Home, Country Roads — as an 80s hair-metal anthem</h1><p class="meta mono">2026-12-11
+· media · music · guitar-tab · hair-metal · john-denver · vermont</p></header><div class=prose><p><strong>Date:</strong> 2026-12-11 · <strong>Author:</strong> ai-kanban task 33 · <strong>Status:</strong> lab entry</p><p>Some kids grow up with two radios in the same head. Chuck grew up in Vermont
+with a 70s/80s hair-metal cassette deck and a country station — and somehow
+those two tapes never merged. Until now.</p><p><strong>&ldquo;Take Me Home, Country Roads&rdquo;</strong> is the song every Vermonter hums when
+they mean <em>home</em>. This card takes the John Denver original, transcribes it
+honestly, then does the thing the cassettes always implied: re-voices it as
+an arena anthem in open E power chords.</p><h2 id=the-deliverables>The deliverables</h2><p>📄 <strong><a href=https://choukalos.com/files/tabs/take-me-home-country-roads-tab.pdf>Original transcription tab (chords & fretwork only)</a></strong>
+— 9 pages from the <code>song-transcribe</code> pipeline: header chips, a CHORDS
+fingering grid, and a measure-aligned SCORE. By owner decision this chart is
+<strong>chords/fretwork only — no lyrics</strong> (it&rsquo;s a copyrighted song; the timestamped
+ASR lyrics stay in the homelab archive).</p><p>📄 <strong><a href=https://choukalos.com/files/tabs/take-me-home-country-roads-hair-metal-arrangement-tab.pdf>The 80s hair-metal arrangement — tab + chord chart</a></strong>
+— an <strong>original arrangement</strong> (our own work, fully publishable):</p><ul><li><strong>Key: E major</strong> — transposed down a perfect fourth from the recording&rsquo;s
+A major, so the whole thing lives on open, arena-sized power chords
+(E5 / G5 / A5 / B5).</li><li><strong>Verses:</strong> driving eighth-note palm-muted power-chord rhythm, with a
+<strong>minor-VI turn (C#m7)</strong> slipping in — that small dark bend in the major
+key is the hair-metal signature.</li><li><strong>Choruses:</strong> anthemic re-voicing — Emaj9 / B7 / Amaj7 / C#m7, full strums,
+let-ring, the C#m7 landing twice per chorus like a stadium light flicker.</li><li><strong>An epic 16-bar guitar solo</strong> the original never had, over the
+E5–G5–A5–C#m7 turnaround, complete with bends and a big vibrato finish.</li><li>Structure follows the transcription&rsquo;s own section map: intro – verse –
+chorus – verse – chorus – bridge – <strong>SOLO</strong> – final chorus – outro.</li></ul><p>🎸 <strong><a href=https://choukalos.com/files/audio/take-me-home-country-roads-hair-metal-instrumental.mp3>Instrumental rendition (ACE-Step)</a></strong> — a
+no-vocals, no-lyrics 80s hair-metal jam in the same spirit: E major, ~130 BPM,
+driving power chords, gated-reverb drums, twin harmonized leads. Generated
+fresh — none of Denver&rsquo;s lyrics or melody were fed to the generator.</p><h2 id=what-the-transcription-actually-found>What the transcription actually found</h2><p>Reported straight from the pipeline&rsquo;s <code>analysis.json</code> — no invented numbers:</p><ul><li><strong>Key:</strong> A major · <strong>BPM:</strong> 82.0 · <strong>Duration:</strong> 195.5 s</li><li><strong>Chords as detected:</strong> the progression centers on <code>F#m7 – E6</code> with
+Amaj7 / Dmaj7 / E7 / A7 across the sections (the pipeline even flags one
+Gmaj7 as unusual for the key — honest noise, kept and labeled)</li><li><strong>Structure:</strong> intro → verse → chorus → verse → chorus → bridge → chorus →
+long instrumental outro (30 detected sections)</li><li><strong>Source:</strong> the official 1971 studio &ldquo;Official Audio&rdquo; upload
+(JohnDenverVEVO), verified via oEmbed before the job ran — not the
+Wildlife Concert live version.</li></ul><h2 id=two-honest-caveats>Two honest caveats</h2><ol><li><strong>The transcription is a strong draft, not a certified tab.</strong> Chords, key
+and BPM are high-confidence deterministic DSP output; the fret-by-fret
+lead line is medium-confidence — verify against the recording before
+relying on any single note. (The pipeline itself reports caveats — dense
+outro, ASR mishears — all preserved in the chart&rsquo;s header.)</li><li><strong>The hair-metal arrangement is a creative re-voicing</strong>, not a cover
+transcription: new rhythm, new voicings, new solo section. Play it loud,
+play it wrong on purpose, think spandex.</li></ol><h2 id=how-it-was-made>How it was made</h2><ul><li><code>song-transcribe</code> on the GPU media pipeline (demucs stem → note events →
+chord/key/BPM → ASR), job <code>30717ff7993c</code>; the published PDF was rendered
+with the canonical tab generator from a lyrics-stripped source.</li><li>The arrangement was authored by the studio (own work) and rendered through
+the same deterministic PDF pipeline.</li><li>The instrumental is ACE-Step via <code>media_generate_music</code> — instrumental-only
+tags, job <code>4dd78cfb57b2</code>.</li><li>Everything (including the lyrics file, NAS-only) is archived under
+<code>/media-store/creative-studio/library/music/take-me-home-country-roads/</code>
+with a full <code>provenance.md</code>.</li></ul><p><em>West Virginia, mountains, and a Marshall stack — somewhere in Vermont, they
+finally shook hands.</em> 🤘</p></div></article></main><footer class=site-foot><div class="wrap foot-row mono"><span>CHOUKALOS // HOMELAB</span>
+<span class=foot-dim>static · git-published · no cookies · no trackers</span>
+<span class=foot-rev id=portal-rev aria-hidden=true></span></div></footer><script src=/js/status.min.d7d258b60bfd7719e52ca8c13f6ef8eba8d2554db832a700196af3f796f4b5d9.js defer></script></body></html>
