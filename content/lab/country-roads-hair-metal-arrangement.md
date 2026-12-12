@@ -4,7 +4,7 @@ date: 2026-12-11
 draft: false
 slug: country-roads-hair-metal-arrangement
 tags: [media, music, guitar-tab, hair-metal, john-denver, vermont]
-summary: "Chuck's two loves in one card: a pipeline transcription of John Denver's original (chords, key, structure) plus an original 80s hair-metal arrangement in E major — tab PDFs, an ACE-Step instrumental rendition, and the Vermont backstory."
+summary: "Chuck's two loves in one card: a pipeline transcription of John Denver's original (chords, key, structure) plus an original 80s hair-metal arrangement in E major — tab PDFs, and the Vermont backstory."
 ---
 
 **Date:** 2026-12-11 · **Author:** ai-kanban task 33 · **Status:** lab entry
@@ -74,8 +74,6 @@ Reported straight from the pipeline's `analysis.json` — no invented numbers:
   with the canonical tab generator from a lyrics-stripped source.
 - The arrangement was authored by the studio (own work) and rendered through
   the same deterministic PDF pipeline.
-- The instrumental is ACE-Step via `media_generate_music` — instrumental-only
-  tags, job `4dd78cfb57b2`.
 - Everything (including the lyrics file, NAS-only) is archived under
   `/media-store/creative-studio/library/music/take-me-home-country-roads/`
   with a full `provenance.md`.
