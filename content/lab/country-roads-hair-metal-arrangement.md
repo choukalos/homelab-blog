@@ -42,11 +42,6 @@ ASR lyrics stay in the homelab archive).
 - Structure follows the transcription's own section map: intro – verse –
   chorus – verse – chorus – bridge – **SOLO** – final chorus – outro.
 
-🎸 **[Instrumental rendition (ACE-Step)](https://choukalos.com/files/audio/take-me-home-country-roads-hair-metal-instrumental.mp3)** — a
-no-vocals, no-lyrics 80s hair-metal jam in the same spirit: E major, ~130 BPM,
-driving power chords, gated-reverb drums, twin harmonized leads. Generated
-fresh — none of Denver's lyrics or melody were fed to the generator.
-
 ## What the transcription actually found
 
 Reported straight from the pipeline's `analysis.json` — no invented numbers:
