@@ -40,7 +40,7 @@ Running log of discovered assumptions, changes, test results, and rollback steps
 ### Decisions (owner, 2026-08-24)
 
 1. Public GitHub repo named `homelab-blog`.
-2. **Laptop is the build machine**: Hugo (pinned binary v0.165.0, darwin-arm64, `~/bin`) builds; `deploy.sh` pushes built site to `deploy` branch; git-sync on thor consumes it. Supersedes the brief's CI-build recommendation (its hard requirement — no build tooling in the public container — still met).
+2. **Laptop is the build machine**: Hugo (pinned binary v0.168.0+extended, darwin-arm64, `~/bin`) builds; `deploy.sh` pushes built site to `deploy` branch; git-sync on thor consumes it. Supersedes the brief's CI-build recommendation (its hard requirement — no build tooling in the public container — still met).
 3. Same public URL as Ghost: `https://choukalos.com`; edge (Cloudflare tunnel + thor Caddy) kept as-is; cutover re-points the route.
 4. Arcade: merge the `one-page-arcade` folder in; **7 games** (asteroids, galaga, missile-command, tetris, depth-charge, elite, lunar-lander); exclude `joust.html` (broken) and `rolling-thunder.html` (deprioritized); themed index page with screenshots + maker/year/details; more games later (data-driven via `data/arcade/games.json`).
 5. Blog starts fresh — no Ghost post migration.
@@ -52,7 +52,7 @@ Running log of discovered assumptions, changes, test results, and rollback steps
 ### Changes made
 
 - `architecture.md` v0.2, `README.md`, `PLAN.md` (two-part plan), this file.
-- Hugo v0.165.0 installed to `~/bin/hugo` (prebuilt binary; no Homebrew).
+- Hugo installed to `~/bin/hugo` (prebuilt binary; no Homebrew) — initially v0.165.0, upgraded to v0.168.0+extended for GHSA-r73q-gwx2-fpxm (v0.165 backup kept as `~/bin/hugo.bak-0.165`).
 - Hugo site scaffolded: `hugo.toml`, `content/{thoughts,lab,arcade}`, `layouts/` (baseof/single/list + `arcade/section.html` + partials), `assets/{css,js}`, `static/arcade/` (7 games + `data/arcade/games.json`), `deploy.sh`, `scripts/new-thought.sh`.
 - Theme: cyberpunk/brick CSS tokens, brick cards, neon accents, scanline hero, `prefers-reduced-motion`, accessible focus/contrast; no external fonts/CDN.
 - Homepage modules: SYSTEM STATUS (placeholder-safe `status/status.json` fetch), ARCADE, LATEST DROP, RECENT THOUGHTS.

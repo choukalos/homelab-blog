@@ -14,7 +14,7 @@ Everything here produces **source or built output**. All of it lives in this rep
 
 ### A0. Tooling & repo setup
 - [x] Repo: public GitHub `homelab-blog` (repo creation + first push pending — needs `gh auth` or manual repo creation)
-- [x] Hugo installed as pinned prebuilt binary: `v0.165.0` darwin-arm64 → `~/bin/hugo` (no Homebrew; laptop is arm64, server is x86 — binary choice only matters here)
+- [x] Hugo installed as pinned prebuilt binary: `v0.168.0`+extended darwin-arm64 → `~/bin/hugo` (no Homebrew; laptop is arm64, server is x86 — binary choice only matters here). Upgraded from v0.165.0 for GHSA-r73q-gwx2-fpxm (theme `module.replacements` mount-sandbox bypass); see README Requirements.
 - [x] Git identity: `Chuck Choukalos <chuck@Chucks-MacBook-Air.local>` (confirm)
 - [x] `.gitignore` (`.DS_Store`, `public/`, `resources/_temp/`, `.hugo_build.lock`)
 - [x] Brief moved to `docs/brief/`
