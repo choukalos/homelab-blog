@@ -88,7 +88,7 @@ If you're keeping this going alone, there are skills an engineer would normally 
 
 - **Git & GitHub** — version control, meaning save points and history for your files, and the way teams share work. Think of GitHub as Google Drive for projects, with undo.
 - **Where it runs** — an agent needs a computer that's always on. A cloud server (a "VPS") or a service like GitHub Actions can run scheduled jobs so the agent checks in every morning without your laptop being open.
-- **Local AI (local LLMs)** — running the AI models on your own hardware instead of renting them from a cloud provider. Many small and mid-sized companies are moving this way for privacy, cost, and control. I have a dedicated post planned for this topic.
+- **Local AI (local LLMs)** — running the AI models on your own hardware instead of renting them from a cloud provider. Many small and mid-sized companies are moving this way for privacy, cost, and control. I've written the dedicated post: [Running Your Own AI](https://choukalos.com/thoughts/running-your-own-ai-local-llms/).
 - **APIs & keys** — the connections between tools and services, protected by API keys. Treat keys like house keys: never paste one into a chat, and never publish it on GitHub.
 - **Prompting vs. process** — when you get a bad one-off answer, fix the prompt. When you get a *recurring* mistake, edit the SOP file. Fixing the process beats re-asking forever.
 - **Testing your agent** — feed it real examples, check its drafts against what you would have written, refine the SOP. It's the same skill as writing an SOP a human follows, because it is.
