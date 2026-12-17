@@ -62,6 +62,7 @@ Skills Runner publish_file() (or a manual copy) → public drop dir → live und
 | Publish a file | `publish_file` skill on the server (returns the public URL) |
 | Remove a file | Delete/move the file from the public drop dir — no site change needed |
 | Roll back the site | `git revert` + push + `./deploy.sh` (or point git-sync at an older `deploy` revision) |
+| Change listing page size | `hugo.toml` → `[pagination] pagerSize` (currently **24**). Thoughts/lab/tag/category listing pages paginate at this size via `.Paginate` in `layouts/_default/list.html`; the pager nav (`← newer / page N / M / older →`) only renders past one page. Gotcha: a page size passed explicitly to `.Paginate` in the template **overrides** this config — keep the size in `hugo.toml` only. |
 
 ## Status
 
