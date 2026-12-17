@@ -94,7 +94,13 @@ This separation prevents what we call "the dinner table argument"—that moment 
 
 To give you a concrete example, our own setup follows this exact shape. We call our main compute machine "Matrix"—it’s a GPU workstation with two NVIDIA cards using vLLM to serve a 27B-class Qwen model for daily work, and Ollama to serve Gemma when we need better prose.
 
-We have a Mac Studio serving as a secondary model provider for redundancy and specific tasks. All of this is routed through a stable gateway layer (LiteLLM) running on a third box, which also hosts our MCP tools and process skills. We then interact with everything via a laptop running the pi client.
+We have a Mac Studio serving as a secondary model provider for redundancy and specific tasks. All of this is routed through a stable gateway layer (LiteLLM) running on a third box, which also hosts our MCP tools and process skills. We interact with everything through [pi](https://pi.dev) — running on a Mac laptop or on the Mac Studio itself.
+
+Why pi? It's a simple, clean, stripped-down client — deliberately so. The trade-off is that you usually want to install extensions on pi to gain additional capabilities. The ones we use daily:
+
+*   **pi-provider-litellm** — points pi at our LiteLLM proxy, so models and tools come from the gateway instead of being wired into the client.
+*   **pi-subagents** — lets the client delegate work to subagents; worth it once you have the context headroom and multiple sessions available (which, per the hardware section, is exactly what the model machine is sized for).
+*   **pi-goal** — enables the client to autonomously iterate toward a goal instead of waiting for the next prompt.
 
 If you are interested in the technical plumbing, we've made the configurations public:
 *   [homelab-ai-workstation](https://github.com/choukalos/homelab-ai-workstation) (The compute side).
