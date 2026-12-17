@@ -39,15 +39,15 @@ The primary distinction here is between **Unified Memory** and **Discrete VRAM**
 
 ## The Current Model Generation
 
-Once you have the hardware, you need to choose which "brain" to load into it. The landscape moves fast, but currently, two families dominate the open-weights space: Qwen and Gemma.
+Once you have the hardware, you need to choose which "brain" to load into it. The landscape moves fast, but currently, three families dominate the open-weights space: Qwen, DeepSeek, and Gemma.
 
-The **Qwen** line (from Alibaba) is exceptionally strong for technical work. In our daily use, we find models like the **Qwen4 35B (A3B)** to be fantastic workhorses—fast, smart, and fitting well into the 30B class. For high-volume, simpler tasks, there is **Qwen3.8-Flash-Next ("QNF")**, which prioritizes speed over deep reasoning. If you have a high-end machine (like a 128 GB Mac Studio), you can step up to the **Qwen3.5 122B A10B**. This is a massive leap in intelligence while remaining practical to run.
+The **Qwen** line remains a powerhouse for technical work, but the landscape has shifted. Our current flagship local pick is **Qwen3.8-Flash-Next ("QNF")**, which isn't just a speed option—it's significantly smarter than Qwen4 35B, offering intelligence roughly on par with last year's frontier models. If you have substantial hardware (around 256 GB of RAM), you can step up to **DeepSeek V4.1 Flash** at a low quantization (Q2/Q3) for intelligence closer to earlier this year's frontier models. For prose and creative writing, we still lean on **Gemma 4**, which continues to punch above its weight.
 
 Then there is the **Gemma 4** family from Google. The **31B** model is a dense workhorse, while the **26B A4B** provides a faster MoE alternative. For smaller machines, they offer 12B and E4B versions. Interestingly, while Qwen wins on code and logic, we’ve found that Gemma 4 often punches above its weight in prose and natural writing.
 
 To understand how these fit together, you need to understand the difference between **Dense** and **MoE (Mixture-of-Experts)** models.
 
-A **Dense** model is like a specialist who uses their entire brain for every single word they speak. It’s thorough, but it's computationally expensive and slower. An **MoE** model (like those noted as A3B or A10B) is more like a committee. The model has a large total number of parameters, but for any given token, it only activates a small subset ("experts"). This allows you to get the knowledge of a massive model with the speed and compute requirements of a much smaller one. This is why a 122B MoE can run on hardware that would completely choke on a dense 122B model.
+A **Dense** model is like a specialist who uses their entire brain for every single word they speak. It’s thorough, but it's computationally expensive and slower. An **MoE** model (like those noted as A3B or A4B) is more like a committee. The model has a large total number of parameters, but for any given token, it only activates a small subset ("experts"). This allows you to get the knowledge of a massive model with the speed and compute requirements of a much smaller one. This is why a 100B+ MoE can run on hardware that would completely choke on a dense 100B+ model.
 
 A word of honesty: no local 30B model currently matches the "frontier" models (the top tiers of Claude, GPT, or Gemini) on extremely hard reasoning tasks. The delta is real. To calibrate your expectations, we highly recommend checking the [Artificial Analysis Leaderboards](https://artificialanalysis.ai/leaderboards/models). You can download these open weights from [Hugging Face](https://huggingface.co).
 
