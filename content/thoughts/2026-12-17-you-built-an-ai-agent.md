@@ -1,6 +1,7 @@
 ---
 title: "You Built an AI Agent. Here's What to Call It."
 date: 2026-12-17
+slug: "you-built-an-ai-agent"
 draft: false
 tags: [ai, agents, career]
 summary: "That thing you built with an AI coding agent has a name and an architecture: the five pieces of a work agent, the industry vocabulary for what you did, and a reusable blueprint."
