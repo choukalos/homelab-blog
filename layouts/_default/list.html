@@ -1,10 +1,11 @@
 {{ define "main" }}
+{{ $paginator := .Paginate (.Pages.ByDate.Reverse) }}
 <header class="list-head">
   <h1 class="mono">{{ .Title | upper }}</h1>
   {{ with .Description }}<p class="list-sub">{{ . }}</p>{{ end }}
 </header>
 <div class="cards">
-  {{ range .Pages.ByDate.Reverse }}
+  {{ range $paginator.Pages }}
   <a class="card brick post-card" href="{{ .RelPermalink }}">
     <div class="brick-studs" aria-hidden="true"></div>
     <p class="meta mono">{{ .Date.Format "2006-01-02" }}</p>
@@ -15,4 +16,11 @@
   <p class="status-note mono">nothing here yet</p>
   {{ end }}
 </div>
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="list-pager mono" aria-label="pagination">
+  {{ with $paginator.Prev }}<a href="{{ .URL }}">&larr; newer</a>{{ end }}
+  <span class="foot-dim">page {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{ with $paginator.Next }}<a href="{{ .URL }}">older &rarr;</a>{{ end }}
+</nav>
+{{ end }}
 {{ end }}

@@ -30,3 +30,5 @@ hasCJKLanguage = false
 [build]
   [build.annotations]
     multisegment = false
+[pagination]
+pagerSize = 24
